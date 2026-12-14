@@ -1,0 +1,244 @@
+main {
+	color: var(--text);
+}
+main.light {
+	color-scheme: light;
+	--bar: #f3f3f5;
+	--surface: #f2f2f4;
+	--canvas: #fff;
+	--surface-raised: #e8e8ec;
+	--muted: #60616b;
+	--soft: #33353a;
+	--highlight: #0000000b;
+	--border: #00000010;
+	--panel: #fcfcfd;
+	--text: #151519;
+	--line: #00000020;
+}
+main.light .library {
+	background: #e9e9ec;
+}
+main.light :is(.open, kbd, .demo, .library-toast, .album) {
+	background: var(--surface-raised);
+	color: var(--text);
+}
+main.light :is(.open, .demo) {
+	border-color: var(--line);
+}
+main.light
+	:is(
+		header .title,
+		.clock span,
+		.about,
+		.row,
+		aside small,
+		.media-info dt,
+		.media-info p,
+		.heading button,
+		.entry button:last-child
+	) {
+	color: var(--muted);
+}
+main.light
+	:is(.selected, .add, .current .title, .current button, .current .entry, button.selected svg) {
+	color: var(--accent);
+}
+main.light button:not(.scrim, .surface, .media-card):hover {
+	background-color: var(--highlight);
+}
+main.light .rule {
+	background: var(--line);
+}
+main.light .volume {
+	--fill: #16161c;
+}
+main.light input[type='range'] {
+	background: linear-gradient(to right, var(--fill) 0 var(--level), #c7c8ce var(--level) 100%)
+		center / 100% var(--track) no-repeat;
+}
+main.light aside {
+	background: var(--panel);
+	border-color: var(--line);
+	box-shadow: 0 12px 38px #0002;
+}
+main.light :is(.screen, .notice, output) {
+	color: white;
+}
+main.light.full:not(.in-library) :is(header, footer) {
+	background: var(--bar);
+}
+main.light .current {
+	background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+main .switch.on {
+	background: var(--accent);
+}
+main .transport .primary:hover {
+	background: color-mix(in srgb, var(--accent) 84%, white);
+}
+main.light .transport .primary,
+main.light .transport button.primary:hover {
+	color: white;
+	background: var(--accent);
+}
+main.light .danger {
+	color: #b0141e;
+}
+.wide-keys {
+	width: min(456px, 92vw);
+	max-width: none;
+}
+.key-panel {
+	padding: 9px;
+}
+.key-panel kbd {
+	padding: 4px 12px;
+	min-width: 65px;
+	text-align: center;
+	font-size: 13px;
+}
+.key-panel .row svg {
+	width: 14px;
+}
+.key-panel .row {
+	height: 44px;
+}
+.key-bottom {
+	background: var(--panel);
+	position: sticky;
+	bottom: -8px;
+	border-top: 1px solid var(--line);
+	margin-top: 6px;
+	padding: 7px 0;
+}
+.key-bottom p {
+	margin: 6px 12px;
+	color: var(--accent);
+	font-size: 14px;
+}
+.looks {
+	width: min(390px, 94vw);
+	max-width: 94vw;
+}
+.appearance {
+	padding: 10px 12px 20px;
+}
+.appearance h3 {
+	font-size: 14px;
+	margin: 0 0 15px;
+	font-weight: 500;
+}
+.themes,
+.colors,
+.timing div {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.themes {
+	margin-bottom: 24px;
+	gap: 8px;
+}
+.themes button {
+	height: auto;
+	display: grid;
+	justify-items: center;
+	flex: 1;
+	gap: 10px;
+	padding: 5px;
+	font-size: 13px;
+}
+.swatch {
+	display: block;
+	width: clamp(48px, 15vw, 74px);
+	aspect-ratio: 1.15;
+	border-radius: 9px;
+	border: 1px solid var(--line);
+}
+.swatch.Light {
+	background: #f5f5f5;
+}
+.swatch.Dark {
+	background: #262628;
+}
+.swatch.System {
+	background: linear-gradient(55deg, #262628 50%, #f5f5f5 50%);
+}
+.chosen .swatch,
+.colors button[aria-pressed='true'] span {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+.colors button {
+	height: 30px;
+	min-width: 20px;
+	padding: 2px;
+	flex: 1;
+}
+.colors button span {
+	width: min(5vw, 23px);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--swatch);
+}
+.timing {
+	font-size: 14px;
+	padding: 8px 10px;
+	margin: 4px 0;
+	border-block: 1px solid var(--line);
+}
+.timing strong {
+	font-size: 15px;
+	font-variant-numeric: tabular-nums;
+}
+.timing button {
+	background: var(--highlight);
+	width: 32px;
+	min-width: 32px;
+	height: 32px;
+}
+.timing div:first-child button {
+	background: none;
+}
+.timing div:nth-child(2) {
+	margin: 5px 0;
+}
+.timing button svg {
+	width: 16px;
+}
+.timing small {
+	color: var(--muted);
+}
+.credit {
+	display: flex;
+}
+.hide-open {
+	display: none;
+}
+@media (max-width: 580px) {
+	header button.open span,
+	.demo {
+		display: none;
+	}
+	header {
+		gap: 5px;
+	}
+	.library-toggle {
+		padding-inline: 3px;
+	}
+	header .rule {
+		margin: 0 1px;
+	}
+}
+@media (max-width: 410px) {
+	header .brand {
+		font-size: 0;
+		gap: 0;
+	}
+	header button {
+		min-width: 27px;
+	}
+	header .title {
+		font-size: 13px;
+	}
+}

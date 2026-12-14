@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; connect-src 'none'; worker-src 'self' blob:; manifest-src 'self'"
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="referrer" content="no-referrer" />
+		<meta name="robots" content="noindex" />
+		<meta name="theme-color" content="#121214" />
+		<link rel="icon" href="./cove-192.png" />
+		<link rel="manifest" href="./manifest.webmanifest" />
+		<link rel="apple-touch-icon" href="./cove-180.png" />
+		<link rel="stylesheet" href="./player.css" />
+		<script defer src="./player.js"></script>
+		<title>Super Video Player</title>
+	</head>
+	<body>
+		<template id="demo-source">./valley.mp4</template>
+		<div id="player"></div>
+		<noscript>Enable JavaScript to play media on this device.</noscript>
+	</body>
+</html>

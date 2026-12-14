@@ -1,0 +1,33 @@
+{
+  "name": "super-video-player",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "samples": "sh tests/samples.sh",
+    "test:browser": "playwright test",
+    "check": "svelte-check --tsconfig tsconfig.json"
+  },
+  "dependencies": {
+    "@hevcjs/core": "1.9.3",
+    "@hevcjs/mediabunny-plugin": "0.1.6",
+    "@lucide/svelte": "1.59.0",
+    "@mediabunny/ac3": "1.66.7",
+    "@mediabunny/dts": "1.66.7",
+    "@mediabunny/truehd": "1.66.7",
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "fflate": "0.8.4",
+    "mediabunny": "1.66.7",
+    "svelte": "5.57.2",
+    "typescript": "6.0.3",
+    "vite": "8.3.4"
+  },
+  "version": "0.3.0",
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "^22",
+    "svelte-check": "4.6.0"
+  }
+}

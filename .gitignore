@@ -1,0 +1,7 @@
+node_modules/
+dist/
+test-media/
+test-results/
+playwright-report/
+lib/collection-assets.js
+.env*
