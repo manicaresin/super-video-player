@@ -1,3 +1,8 @@
+// A demo followed by library selections is already a real queue.
+export function replaceDemo(length: number, hasFile: boolean) {
+	return length === 1 && !hasFile;
+}
+
 export function time(n: number) {
 	const seconds = Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0;
 	const pad = (x: number) => String(x).padStart(2, '0');

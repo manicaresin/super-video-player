@@ -602,9 +602,11 @@
 				</p>
 				<button
 					class="row danger"
-					onclick={() => {
-						void shelf.forget(target!);
-						popup = '';
+					disabled={shelf.importing || shelf.removing.has(target.id)}
+					onclick={async () => {
+						const card = target!;
+						await shelf.forget(card);
+						if (popup === 'Remove from library' && target === card) popup = '';
 					}}
 				>
 					<Trash2 />Remove
