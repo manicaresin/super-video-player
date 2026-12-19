@@ -42,7 +42,9 @@ The original player is MIT licensed. Third-party components have separate licens
 
 ## Tests
 
-Run npm run check and npm test after building. The browser tests require Python 3 and a Chromium build with MP4 support. To include the optional codec cases, install FFmpeg with H.264, HEVC, VP9, Opus, AC-3, E-AC-3, DTS and TrueHD encoders.
+Run npm run check and npm test after building. In the repository checkout, `npm test` includes [TLA-ts](https://github.com/aidenybai/tla-ts) checks for queue and subtitle selection. Run `npm run test:models` separately to explore one library addition followed by a file selection and two subtitle reads finishing in either order. The models check safety and allow terminal states. The Playwright tests reproduce both sequences in the built player.
+
+The browser tests require Python 3 and a Chromium build with MP4 support. To include the optional codec cases, install FFmpeg with H.264, HEVC, VP9, Opus, AC-3, E-AC-3, DTS and TrueHD encoders.
 
 ```sh
 npm run samples

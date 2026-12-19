@@ -64,7 +64,24 @@ test("local library, mini-player, folders, playlists and offline resume", async 
   await btn("Options for my-film.mp4").click();
   await btn("Remove from library").click();
   await btn("Remove").click();
+  await expect(
+    page.getByRole("dialog", { name: "Remove from library" }),
+  ).toBeHidden();
+  await expect(btn("Play my-film.mp4")).toHaveCount(0);
   await page.reload();
+  // The library renders an empty list before IndexedDB finishes loading.
+  const saved = await page.evaluate(() => new Promise<number>((resolve, reject) => {
+    const open = indexedDB.open("super-player.media");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const count = db.transaction("media").objectStore("media").count();
+      count.onsuccess = () => resolve(count.result);
+      count.onerror = () => reject(count.error);
+      db.close();
+    };
+  }));
+  expect(saved).toBe(0);
   await expect(btn("Play my-film.mp4")).toHaveCount(0);
   expect(errors).toEqual([]);
 });

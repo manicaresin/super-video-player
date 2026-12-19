@@ -5,10 +5,11 @@
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test": "npm run test:models && node --experimental-strip-types --test tests/*.test.mjs",
     "samples": "sh tests/samples.sh",
     "test:browser": "playwright test",
-    "check": "svelte-check --tsconfig tsconfig.json"
+    "check": "svelte-check --tsconfig tsconfig.json",
+    "test:models": "tla -workers 1 -noTE -deadlock -strictThrows \"verification/*.tla.ts\""
   },
   "dependencies": {
     "@hevcjs/core": "1.9.3",
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@playwright/test": "1.66.0",
     "@types/node": "^22",
-    "svelte-check": "4.6.0"
+    "svelte-check": "4.6.0",
+    "tla": "0.0.22"
   }
 }

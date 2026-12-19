@@ -50,7 +50,7 @@
 	} from '@lucide/svelte';
 	import { time, asVtt, clamp, sampleCues, speeds, isCaption } from '../lib/media';
 	import { MediaFile, LocalPlayer, codecName, type FileInfo } from '../lib/decoder';
-	import { plainCues, activeCue } from '../lib/media';
+	import { plainCues, activeCue, replaceDemo } from '../lib/media';
 	import Library from '../lib/Library.svelte';
 	import { Shelf, fileId, asFile, type Card } from '../lib/shelf.svelte';
 	import { Preferences, actions, keyName, palette } from '../lib/prefs.svelte';
@@ -396,6 +396,7 @@
 		captionUrl = '',
 		sample = '';
 	let tracks: HTMLTrackElement | undefined;
+	let subtitleRead = 0;
 	let pendingPosition = 0;
 	let clickTimer: ReturnType<typeof setTimeout>;
 	let playingBeforeScrub = false,
@@ -421,7 +422,10 @@
 		wake();
 	}
 	function releaseTrack() {
-		tracks?.remove();
+		if (tracks) {
+			tracks.onload = tracks.onerror = null;
+			tracks.remove();
+		}
 		tracks = undefined;
 		if (captionUrl) URL.revokeObjectURL(captionUrl);
 		captionUrl = '';
@@ -457,11 +461,13 @@
 		panel = '';
 	}
 	async function loadSub(file: File) {
-		const target = item;
+		// Invalidate older reads even when both files target the same video.
+		const read = ++subtitleRead;
 		try {
 			if (file.size > 8 * 1024 * 1024) throw Error();
-			const cues = asVtt(await file.text());
-			if (item !== target) return;
+			const text = await file.text();
+			if (read !== subtitleRead) return;
+			const cues = asVtt(text);
 			releaseTrack();
 			item.captions = cues;
 			item.label = file.name;
@@ -469,7 +475,7 @@
 			displayTrack(true);
 			notify('Subtitles added');
 		} catch {
-			notify('Choose a valid SRT or VTT file under 8 MB');
+			if (read === subtitleRead) notify('Choose a valid SRT or VTT file under 8 MB');
 		}
 	}
 	function playback() {
@@ -496,6 +502,7 @@
 		if (!next) return;
 		releasePreview();
 		loading++;
+		subtitleRead++;
 		stopLocal();
 		media?.close();
 		media = undefined;
@@ -559,9 +566,10 @@
 		if (media.length) {
 			shelf.session(media);
 			browsing = false;
-			const append = panel === 'queue' && !!item.file;
+			const replace = replaceDemo(queue.length, !!item.file);
+			const append = panel === 'queue' && !replace;
 			const entries = media.map((file) => ({ file, name: file.name }));
-			if (!item.file) queue = [];
+			if (replace) queue = [];
 			const first = queue.length;
 			queue.push(...entries);
 			if (!append || caption) open(first);
@@ -829,6 +837,7 @@
 			clearTimeout(clickTimer);
 			releasePreview();
 			loading++;
+			subtitleRead++;
 			stopLocal();
 			media?.close();
 			player.pause();

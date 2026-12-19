@@ -128,6 +128,7 @@ export class Shelf {
 	playlists = $state<Playlist[]>([]);
 	warning = $state('');
 	importing = $state(false);
+	removing = new SvelteSet<string>();
 	private thumbnails = Promise.resolve();
 	private ready: Promise<void> = Promise.resolve();
 	private timer: ReturnType<typeof setTimeout> | undefined;
@@ -150,7 +151,8 @@ export class Shelf {
 				if (!this.files.some((r) => r.id === card.id)) return;
 				const data = await describe(card);
 				const current = this.files.find((r) => r.id === card.id);
-				if (!current) return;
+				// A preview finishing during a delete must not write the file back.
+				if (!current || this.removing.has(card.id)) return;
 				const next = { ...current, ...data };
 				this.files = this.files.map((r) => (r.id === card.id ? next : r));
 				if (current.saved) await transaction('readwrite', (s) => s.put(next));
@@ -201,8 +203,11 @@ export class Shelf {
 		}
 	}
 	async forget(card: Card) {
+		if (this.removing.has(card.id)) return;
+		this.removing.add(card.id);
 		try {
-			if (card.saved) await transaction('readwrite', (s) => s.delete(card.id));
+			const current = this.files.find((r) => r.id === card.id);
+			if (current?.saved) await transaction('readwrite', (s) => s.delete(card.id));
 			this.files = this.files.filter((r) => r.id !== card.id);
 			for (const p of this.playlists) p.ids = p.ids.filter((id) => id !== card.id);
 			this.persistLists();
@@ -210,6 +215,8 @@ export class Shelf {
 			this.flush();
 		} catch {
 			this.warning = 'Unable to remove this copy from browser storage.';
+		} finally {
+			this.removing.delete(card.id);
 		}
 	}
 	mark(id: string, at: number, length: number) {
